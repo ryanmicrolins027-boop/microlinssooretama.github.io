@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste Vocacional Microlins Sooretama</title>
+<style>
+    :root {
+        --azul-microlins: #003366;
+        --azul-claro: #0055aa;
+        --branco: #ffffff;
+        --cinza-fundo: #f0f4f8;
+    }
+    body {
+        font-family: 'Poppins', Arial, sans-serif;
+        background: linear-gradient(180deg, var(--azul-microlins) 0%, #004b8a 100%);
+        margin: 0;
+        padding: 0;
+        color: var(--azul-microlins);
+    }
+    header {
+        text-align: center;
+        background-color: var(--branco);
+        padding: 20px 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header img {
+        width: 160px;
+        margin-bottom: 10px;
+    }
+    header h1 {
+        margin: 0;
+        font-size: 1.6em;
+        color: var(--azul-microlins);
+    }
+    header p {
+        margin: 5px 0 0;
+        font-size: 1em;
+        color: #555;
+    }
+    main {
+        max-width: 500px;
+        margin: 40px auto;
+        background-color: var(--branco);
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    h2 {
+        text-align: center;
+        color: var(--azul-microlins);
+    }
+    .option {
+        display: block;
+        background: var(--cinza-fundo);
+        color: #003366;
+        padding: 14px;
+        margin: 10px 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 2px solid transparent;
+    }
+    .option:hover {
+        background: #e0edff;
+        border: 2px solid var(--azul-claro);
+    }
+    button {
+        background-color: var(--azul-microlins);
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+    button:hover {
+        background-color: var(--azul-claro);
+    }
+    #result {
+        text-align: center;
+        font-size: 18px;
+    }
+    #result strong {
+        color: var(--azul-claro);
+    }
+    .hidden {
+        display: none;
+    }
+    .whatsapp-btn {
+        background-color: #25D366;
+        color: white;
+        font-weight: bold;
+    }
+    .whatsapp-btn:hover {
+        background-color: #1EBE5A;
+    }
+    .share-btn {
+        background-color: #ff007f;
+        color: white;
+        font-weight: bold;
+    }
+    .share-btn:hover {
+        background-color: #d6006d;
+    }
+    footer {
+        text-align: center;
+        color: white;
+        font-size: 14px;
+        margin: 30px 0;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <img src="data:image/jpeg;base64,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" alt="Microlins">
+        <h1>Microlins Sooretama</h1>
+        <p>Descubra qual profissão combina com você!</p>
+    </header>
+
+    <main>
+        <div id="intro">
+            <h2>Bem-vindo!</h2>
+            <p style="text-align:center;">Responda às perguntas e descubra em qual área profissional você mais se identifica.</p>
+            <button onclick="startQuiz()">🚀 Começar Teste</button>
+        </div>
+
+        <div id="quiz" class="hidden"></div>
+
+        <div id="result" class="hidden"></div>
+    </main>
+
+    <footer>
+        © 2025 Microlins Sooretama • Formação Profissional
+    </footer>
+
+<script>
+const questions = [
+    {
+        q: "Você prefere:",
+        options: {
+            A: { text: "Trabalhar com pessoas e comunicação.", course: "Gestão de Pessoas" },
+            B: { text: "Organizar tarefas e gerenciar negócios.", course: "Gestão de Empresas" },
+            C: { text: "Lidar com computadores e tecnologia.", course: "Informática" },
+            D: { text: "Criar conteúdo e trabalhar com redes sociais.", course: "Marketing Digital" }
+        }
+    },
+    {
+        q: "Quando pensa no futuro, o que mais te anima?",
+        options: {
+            A: { text: "Liderar uma equipe e tomar decisões.", course: "Gestão de Pessoas" },
+            B: { text: "Ter estabilidade e crescer profissionalmente.", course: "Secretariado" },
+            C: { text: "Desenvolver programas e jogos.", course: "Desenvolvedor de Games" },
+            D: { text: "Atuar ajudando pessoas diretamente.", course: "Atendente de Farmácia" }
+        }
+    },
+    {
+        q: "Qual dessas atividades você acha mais interessante?",
+        options: {
+            A: { text: "Planejar campanhas e estratégias digitais.", course: "Marketing Digital" },
+            B: { text: "Montar planilhas e relatórios organizacionais.", course: "Gestão de Empresas" },
+            C: { text: "Consertar ou programar computadores.", course: "Programador de Computador" },
+            D: { text: "Atender clientes e resolver dúvidas.", course: "Secretariado" }
+        }
+    },
+    {
+        q: "Você se considera mais:",
+        options: {
+            A: { text: "Criativo e curioso sobre novas tecnologias.", course: "Desenvolvedor de Games" },
+            B: { text: "Comunicativo e empático.", course: "Gestão de Pessoas" },
+            C: { text: "Organizado e responsável.", course: "Secretariado" },
+            D: { text: "Analítico e detalhista.", course: "Informática" }
+        }
+    },
+    {
+        q: "O que te motiva mais em um trabalho?",
+        options: {
+            A: { text: "Ajudar os outros e fazer diferença.", course: "Atendente de Farmácia" },
+            B: { text: "Aprender e aplicar novas tecnologias.", course: "Programador de Computador" },
+            C: { text: "Planejar metas e alcançar resultados.", course: "Gestão de Empresas" },
+            D: { text: "Criar ideias que inspiram pessoas.", course: "Marketing Digital" }
+        }
+    },
+    {
+        q: "Em um grupo de trabalho, você costuma:",
+        options: {
+            A: { text: "Assumir a liderança.", course: "Gestão de Pessoas" },
+            B: { text: "Organizar e distribuir tarefas.", course: "Gestão de Empresas" },
+            C: { text: "Ajudar tecnicamente com a parte de tecnologia.", course: "Informática" },
+            D: { text: "Dar suporte e manter tudo em ordem.", course: "Secretariado" }
+        }
+    },
+    {
+        q: "O que você mais gosta de aprender?",
+        options: {
+            A: { text: "Técnicas de atendimento e cuidado.", course: "Atendente de Farmácia" },
+            B: { text: "Programação e criação de jogos.", course: "Desenvolvedor de Games" },
+            C: { text: "Estratégias de marketing e redes sociais.", course: "Marketing Digital" },
+            D: { text: "Planejamento e gestão empresarial.", course: "Gestão de Empresas" }
+        }
+    },
+    {
+        q: "Como você se imagina daqui a 5 anos?",
+        options: {
+            A: { text: "Gerenciando uma equipe de sucesso.", course: "Gestão de Pessoas" },
+            B: { text: "Trabalhando com tecnologia ou desenvolvimento.", course: "Programador de Computador" },
+            C: { text: "Com um cargo administrativo sólido.", course: "Secretariado" },
+            D: { text: "Comunicando e inspirando pessoas online.", course: "Marketing Digital" }
+        }
+    }
+];
+
+let currentQuestion = 0;
+let scores = {};
+
+function startQuiz() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+    const quizDiv = document.getElementById("quiz");
+    const q = questions[currentQuestion];
+    quizDiv.innerHTML = `
+        <h2>${q.q}</h2>
+        ${Object.entries(q.options).map(([key, opt]) => 
+            `<div class='option' onclick="selectOption('${opt.course}')">${opt.text}</div>`
+        ).join('')}
+    `;
+}
+
+function selectOption(course) {
+    scores[course] = (scores[course] || 0) + 1;
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+    const bestCourse = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+    const whatsappNumber = "5527999278568";
+    const message = encodeURIComponent(`Olá! Acabei de fazer o Teste Vocacional da Microlins Sooretama e meu resultado foi o curso de ${bestCourse}. Quero saber mais sobre as matrículas!`);
+    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${message}`;
+    const shareText = encodeURIComponent(`Fiz o Teste Vocacional da Microlins Sooretama e meu resultado foi: ${bestCourse}! 🎓 Descubra o seu também! #MicrolinsSooretama`);
+    const shareLink = encodeURIComponent(window.location.href);
+
+    document.getElementById("result").innerHTML = `
+        <h2>🎓 Resultado do Teste</h2>
+        <p>Seu perfil combina com o curso <strong>${bestCourse}</strong>!</p>
+        <p>Parabéns! Essa área tem tudo a ver com você.</p>
+        <p>Venha conhecer a <strong>Microlins Sooretama</strong> e garanta um <strong>bônus especial de matrícula!</strong></p>
+        <br>
+        <button class="whatsapp-btn" onclick="window.open('${whatsappLink}', '_blank')">💬 Falar com um consultor pelo WhatsApp</button>
+        <button class="share-btn" onclick="shareResult('${bestCourse}', '${shareText}', '${shareLink}')">📱 Compartilhar meu resultado</button>
+        <br><br>
+        <button onclick="window.location.href='https://www.microlins.com.br'">🌐 Visitar site da Microlins</button>
+    `;
+}
+
+function shareResult(course, text, link) {
+    if (navigator.share) {
+        navigator.share({
+            title: "Meu resultado do Teste Vocacional Microlins Sooretama",
+            text: text,
+            url: link
+        });
+    } else {
+        const whatsappShare = `https://wa.me/?text=${text}%20${link}`;
+        window.open(whatsappShare, "_blank");
+    }
+}
+</script>
+</body>
+</html>
